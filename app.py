@@ -184,6 +184,73 @@ h1,h2,h3,h4 {letter-spacing:-.035em; color:#282741 !important;}
 .stApp [data-testid="stHeader"] {color:#282741;}
 .stApp [data-testid="stHeader"] button {color:#282741;}
 
+/* Chat composer: independent of theme, including Streamlit's pinned bottom area. */
+[data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
+    background: #f7f6fc !important;
+    color: #282741 !important;
+    color-scheme: light !important;
+}
+[data-testid="stChatInput"], .stChatInput,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="textarea"] > div,
+.stChatInput [data-baseweb="textarea"],
+.stChatInput [data-baseweb="textarea"] > div {
+    background-color: #ffffff !important;
+    color: #282741 !important;
+    border-color: #9f90cb !important;
+    color-scheme: light !important;
+}
+:is([data-testid="stChatInput"], .stChatInput) :is(textarea, input),
+textarea[data-testid="stChatInput"], textarea[data-testid="stChatInputTextArea"] {
+    background: #ffffff !important;
+    color: #282741 !important;
+    -webkit-text-fill-color: #282741 !important;
+    caret-color: #493678 !important;
+    opacity: 1 !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+}
+:is([data-testid="stChatInput"], .stChatInput) :is(textarea, input)::placeholder,
+textarea[data-testid="stChatInput"]::placeholder,
+textarea[data-testid="stChatInputTextArea"]::placeholder {
+    color: #514d66 !important;
+    -webkit-text-fill-color: #514d66 !important;
+    opacity: 1 !important;
+}
+:is([data-testid="stChatInput"], .stChatInput) :is(textarea, input)::selection {
+    background: #ddd2f4 !important;
+    color: #282741 !important;
+}
+:is(div[data-testid="stChatInput"], .stChatInput):focus-within {
+    outline: 2px solid #6750a4 !important;
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+[data-testid="stChatInputSubmitButton"],
+:is([data-testid="stChatInput"], .stChatInput) button[type="submit"] {
+    background: #6750a4 !important;
+    color: #ffffff !important;
+    border: 1px solid #6750a4 !important;
+    border-radius: 9px !important;
+    opacity: 1 !important;
+}
+[data-testid="stChatInputSubmitButton"] svg,
+:is([data-testid="stChatInput"], .stChatInput) button[type="submit"] svg {
+    color: #ffffff !important;
+    fill: currentColor !important;
+}
+[data-testid="stChatInputSubmitButton"]:disabled,
+:is([data-testid="stChatInput"], .stChatInput) button[type="submit"]:disabled {
+    background: #e8e1f9 !important;
+    color: #514477 !important;
+    border-color: #bcb1d4 !important;
+    opacity: 1 !important;
+}
+[data-testid="stChatInputSubmitButton"]:disabled svg,
+:is([data-testid="stChatInput"], .stChatInput) button[type="submit"]:disabled svg {
+    color: #514477 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
