@@ -133,6 +133,57 @@ h1,h2,h3,h4 {letter-spacing:-.035em; color:#282741 !important;}
 @keyframes market-tape-scroll {from {transform:translateX(0);} to {transform:translateX(-50%);}}
 @media(prefers-reduced-motion:reduce) {.market-tape-window{overflow-x:auto;}.market-tape-track{animation:none;}.market-tape-group[aria-hidden="true"]{display:none;}}
 
+
+/* FinScope contrast safety net: native theme config is the primary source.
+   These rules protect the fixed pastel surfaces even if a visitor selects a
+   built-in dark theme or the project config is absent. Do not recolor the
+   custom financial status cards, native alert text, or dataframe canvas. */
+.stApp {color-scheme:light; color:#282741;}
+[data-testid="stMainBlockContainer"], .main .block-container {padding-top:4.25rem;}
+.stApp [data-testid="stHeading"] h1,
+.stApp [data-testid="stHeading"] h2,
+.stApp [data-testid="stHeading"] h3,
+.stApp [data-testid="stHeading"] h4,
+.stApp .section-head h1,.stApp .hero h1,.stApp .tile h3 {color:#282741 !important;}
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stRadio"] [role="radiogroup"] label,
+.stApp [data-testid="stRadio"] [role="radiogroup"] label p,
+.stApp [data-testid="stCheckbox"] label p,
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] p {color:#514d66 !important;}
+.stApp [data-testid="stMarkdownContainer"]:not([data-testid="stAlert"] *) > :is(p,ul,ol,blockquote) {color:#282741;}
+.stApp [data-testid="stMarkdownContainer"]:not([data-testid="stAlert"] *) a {color:#50378d;}
+.stApp [data-testid="stMetricLabel"] p {color:#514d66 !important;}
+.stApp [data-testid="stMetricValue"] {color:#383259 !important;}
+.stApp [data-testid="stExpander"] summary {color:#282741;background:#f7f6fc;}
+.stApp [data-testid="stExpander"] summary p {color:#282741 !important;}
+.stApp [data-testid="stExpander"] details,
+.stApp [data-testid="stForm"] {border-color:#bcb1d4;}
+/* Selectboxes, search inputs and chat composer, including placeholder text. */
+.stApp [data-baseweb="select"] > div,
+.stApp [data-baseweb="input"], .stApp [data-baseweb="base-input"],
+.stApp [data-baseweb="textarea"], .stApp [data-testid="stChatInput"] {background:#fff !important; color:#282741 !important; border-color:#bcb1d4 !important;}
+.stApp [data-baseweb="select"] :is(div,span,input),
+.stApp [data-baseweb="input"] input,
+.stApp [data-baseweb="textarea"] textarea,
+.stApp [data-testid="stChatInput"] textarea {color:#282741 !important; -webkit-text-fill-color:#282741;}
+.stApp [data-baseweb="select"] svg {color:#514477 !important;}
+.stApp :is(input,textarea)::placeholder {color:#625d76 !important; -webkit-text-fill-color:#625d76; opacity:1;}
+[data-baseweb="popover"] [role="listbox"], [data-baseweb="popover"] [role="listbox"] ul {background:#fff !important;color:#282741 !important;}
+[data-baseweb="popover"] [role="option"], [data-baseweb="popover"] [role="option"] :is(div,span) {color:#282741 !important;background:transparent;}
+[data-baseweb="popover"] [role="option"]:hover,[data-baseweb="popover"] [role="option"][aria-selected="true"] {background:#e8e1f9 !important;}
+.stApp [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] > :is(p,ul,ol) {color:#282741;}
+/* Buttons retain their contrasting foreground on all screens, even disabled. */
+.stApp :is(.stButton,.stDownloadButton,[data-testid="stFormSubmitButton"],[data-testid="stLinkButton"]) :is(button,a)[kind="primary"] {background:#6750a4;color:#fff;border-color:#6750a4;}
+.stApp :is(.stButton,.stDownloadButton,[data-testid="stFormSubmitButton"],[data-testid="stLinkButton"]) :is(button,a)[kind="primary"] p {color:#fff !important;}
+.stApp :is(.stButton,.stDownloadButton,[data-testid="stFormSubmitButton"],[data-testid="stLinkButton"]) :is(button,a)[kind="secondary"] {background:#eee8fa;color:#493678;border-color:#9f90cb;}
+.stApp :is(.stButton,.stDownloadButton,[data-testid="stFormSubmitButton"],[data-testid="stLinkButton"]) :is(button,a)[kind="secondary"] p {color:#493678 !important;}
+.stApp :is(.stButton,.stDownloadButton,[data-testid="stFormSubmitButton"]) button:disabled {background:#e3deed !important;color:#5d5570 !important;border-color:#bcb1d4 !important;opacity:1;box-shadow:none;}
+.stApp :is(.stButton,.stDownloadButton,[data-testid="stFormSubmitButton"]) button:disabled p {color:#5d5570 !important;}
+.stApp [data-testid="stHeader"] {color:#282741;}
+.stApp [data-testid="stHeader"] button {color:#282741;}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1237,7 +1288,7 @@ if selected_symbol:
         st.markdown("#### AI investigation and recommendation chatbot")
         st.write("Ask what a financial pattern may indicate, which supporting figures matter, or what the analyst should inspect next. The assistant is instructed to distinguish evidence from hypotheses and not to allege fraud.")
         if not api_key:
-            st.warning("Gemini is not configured yet. Add your API key to the private .env file in the application folder, save it, and restart the app. No API-key field is shown to the analyst.")
+            st.warning("Gemini is not configured yet. The developer can set GEMINI_API_KEY in Streamlit app secrets (cloud) or the private .env file (local), then restart the app. No API-key field is shown to the analyst.")
         if st.button("Test Gemini connection", key="gemini_connection_test", disabled=not bool(api_key)):
             with st.spinner("Testing Gemini with a short message..."):
                 reply, used_model, problem = gemini_generate(api_key, "Reply with the word OK only.")
